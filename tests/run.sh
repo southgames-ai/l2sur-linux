@@ -157,6 +157,11 @@ t_self_update() {
   ok "installed" grep -q '^VERSION=99.0' "$G/l2sur.sh"; ok "repo copy untouched" [ "$(grep -c 99.0 "$REPO/l2sur.sh")" = 0 ]
   echo '<html>' > "$T/www/l2sur.sh"; ok "html ignored" game; printf '#!/usr/bin/env bash\nVERSION=100.0\nif\n' > "$T/www/l2sur.sh"; ok "broken script ignored" game; ok "still 99" grep -q '^VERSION=99.0' "$G/l2sur.sh"
 }
+t_self_update_redirect() {
+  sed 's/^VERSION=.*/VERSION=99.0/' "$REPO/l2sur.sh" > "$T/www/l2sur.sh"; echo "l2sur.sh moved" > "$T/faults"
+  ok "exit 0" game; ok "redirect followed" grep -q "302 l2sur.sh" "$T/requests.log"; ok "installed" grep -q '^VERSION=99.0' "$G/l2sur.sh"
+}
+t_default_update_url() { ok "domain" grep -qx 'SELF_URL=${L2SUR_SELF_URL:-https://l2sur.cl/linux.sh}' "$REPO/l2sur.sh"; }
 t_wine_upgrade() { game; WV=2 game; runs_are 2; ok "new wine" test -d "$G/wine-2"; no "old wine removed" test -d "$G/wine-1"; ok "client kept" client_matches; }
 t_wrong_wine() { KERNEL32=$(sha "$T/fix/t") && no "refused" game; runs_are 0; out_has "no es el esperado"; no "not installed" test -e "$G/wine-1"; }
 t_no_tahoma() { echo "tahoma 404" > "$T/faults"; ok "still starts" game; runs_are 1; out_has "Tahoma"; rm "$T/faults"; game; ok "retried" cmp "$T/fix/t" "$G/prefix/drive_c/windows/Fonts/tahoma.ttf"; }
