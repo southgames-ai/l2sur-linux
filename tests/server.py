@@ -1,7 +1,8 @@
 """Local stand-in for files.l2sur.cl: ETag, Range, request log and injected failures.
 
 usage: server.py ROOT PORTFILE. ROOT/www is served, ROOT/requests.log gets "code path".
-ROOT/faults holds "substring mode" lines: 404 | cut (half the body) | corrupt (changed bytes) | slow.
+ROOT/faults holds "substring mode" lines: 404 | cut (half the body) | corrupt (changed bytes) | slow |
+moved (302 to /moved/<path>, which serves <path>).
 """
 import hashlib
 import http.server
@@ -26,6 +27,10 @@ class Handler(http.server.BaseHTTPRequestHandler):
                     mode = wanted
         except FileNotFoundError:
             pass
+        if path.startswith("moved/"):
+            path, mode = path[len("moved/"):], None
+        elif mode == "moved":
+            return self.reply(302, b"", path, extra={"Location": "/moved/" + path})
         file = os.path.join(root, "www", path)
         if mode == "404" or not os.path.isfile(file):
             return self.reply(404, b"", path)

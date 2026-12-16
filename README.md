@@ -5,7 +5,7 @@ Instala, actualiza y abre el cliente de **L2 Sur** en Linux con un solo archivo.
 ## Instalación
 
 ```bash
-curl -fLO https://github.com/southgames-ai/l2sur-linux/releases/latest/download/l2sur.sh
+curl -fL https://l2sur.cl/linux.sh -o l2sur.sh
 bash l2sur.sh
 ```
 
@@ -61,6 +61,8 @@ tests/run.sh update     # solo las que contienen "update" en el nombre
 ```
 
 Para publicar una versión: subir el número de `VERSION` en `l2sur.sh` y crear un release con ese archivo adjunto. Los jugadores la reciben la próxima vez que abren el juego.
+
+`https://l2sur.cl/linux.sh` es una regla de redirección de Cloudflare (código 302) hacia `https://github.com/southgames-ai/l2sur-linux/releases/latest/download/l2sur.sh`. Tanto el comando de instalación como la actualización automática usan esa dirección.
 
 ## Licencia
 

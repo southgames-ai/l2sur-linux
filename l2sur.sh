@@ -11,7 +11,8 @@ if [ -n "${L2SUR_HOME:-}" ]; then BASE=$L2SUR_HOME
 elif [ -f "${SELF%/*}/estado/l2sur" ]; then BASE=${SELF%/*} # the installed copy knows its folder
 else BASE=${XDG_DATA_HOME:-$HOME/.local/share}/l2sur; fi
 FILES_URL=${L2SUR_FILES_URL:-https://files.l2sur.cl/files}
-SELF_URL=${L2SUR_SELF_URL:-https://github.com/southgames-ai/l2sur-linux/releases/latest/download/l2sur.sh}
+# Our domain redirects to the latest GitHub release, so the source can move without breaking installed copies.
+SELF_URL=${L2SUR_SELF_URL:-https://l2sur.cl/linux.sh}
 JOBS=${L2SUR_JOBS:-4}
 
 # Pinned components. Change them only together with their checksums.
