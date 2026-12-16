@@ -5,8 +5,7 @@ Instala, actualiza y abre el cliente de **L2 Sur** en Linux con un solo archivo.
 ## Instalación
 
 ```bash
-curl -fL https://l2sur.cl/linux.sh -o l2sur.sh
-bash l2sur.sh
+curl -fL https://l2sur.cl/linux.sh -o l2sur.sh && bash l2sur.sh
 ```
 
 La primera vez descarga unos 12 GB. Se puede cortar cuando quieras: al volver a ejecutarlo sigue desde donde quedó. Al terminar, el juego se abre solo y queda un acceso directo **L2 Sur** en el menú de aplicaciones.
